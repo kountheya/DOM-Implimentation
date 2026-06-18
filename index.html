@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskPro Dashboard</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body data-theme="light">
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <i class="fa-solid fa-list-check"></i>
+                TaskPro
+            </div>
+
+            <ul class="sidebar-menu">
+
+                <li class="active">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-list-check"></i>
+                    Tasks
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check-circle"></i>
+                    Completed
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-clock"></i>
+                    Pending
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </li>
+
+            </ul>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="search-box">
+
+                    <input type="text" id="searchTask" placeholder="Search tasks...">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </div>
+
+                <button id="themeToggle">
+                    🌙 Theme
+                </button>
+
+            </header>
+
+            <div class="page-header">
+
+                <div>
+
+                    <h1>Task Manager</h1>
+
+                    <p>
+                        Manage your daily tasks efficiently
+                    </p>
+
+                </div>
+
+            </div>
+
+            <section class="stats">
+
+                <div class="stat-card blue">
+
+                    <h4>Total Tasks</h4>
+
+                    <h2 id="totalCount">0</h2>
+
+                </div>
+
+                <div class="stat-card green">
+
+                    <h4>Completed</h4>
+
+                    <h2 id="completedCount">0</h2>
+
+                </div>
+
+                <div class="stat-card orange">
+
+                    <h4>Pending</h4>
+
+                    <h2 id="pendingCount">0</h2>
+
+                </div>
+
+                <div class="stat-card purple">
+
+                    <h4>Completion %</h4>
+
+                    <h2 id="completionRate">0%</h2>
+
+                </div>
+
+            </section>
+
+            <section class="task-form-card">
+
+                <h3>Add New Task</h3>
+
+                <form id="taskForm">
+
+                    <input type="text" id="taskInput" placeholder="Enter task title" value="" required>
+
+                    <select id="category">
+
+                        <option value="Study">
+                            Study
+                        </option>
+
+                        <option value="Work">
+                            Work
+                        </option>
+
+                        <option value="Personal">
+                            Personal
+                        </option>
+
+                        <option value="Health">
+                            Health
+                        </option>
+
+                    </select>
+
+                    <button type="submit">
+                        Add Task
+                    </button>
+
+                </form>
+
+            </section>
+
+            <section class="filter-section">
+
+                <select id="filterCategory">
+
+                    <option value="All">
+                        All Categories
+                    </option>
+
+                    <option value="Study">
+                        Study
+                    </option>
+
+                    <option value="Work">
+                        Work
+                    </option>
+
+                    <option value="Personal">
+                        Personal
+                    </option>
+
+                    <option value="Health">
+                        Health
+                    </option>
+
+                </select>
+
+                <button id="clearAll">
+                    Clear All Tasks
+                </button>
+
+            </section>
+
+            <section class="dashboard-grid">
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h3>Task List</h3>
+
+                    </div>
+
+                    <div id="taskContainer">
+
+                        <div class="empty-state">
+
+                            <i class="fa-solid fa-clipboard-list"></i>
+
+                            <h3>No Tasks Yet</h3>
+
+                            <p>
+                                Add your first task to get started.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="side-cards">
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <h3>Recent Activity</h3>
+
+                        </div>
+
+                        <ul id="activityLog">
+
+                            <li>
+                                No activity yet
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <h3>Productivity Summary</h3>
+
+                        </div>
+
+                        <p>
+                            Total Tasks:
+                            <strong id="summaryTotal">
+                                0
+                            </strong>
+                        </p>
+
+                        <p>
+                            Completed:
+                            <strong id="summaryCompleted">
+                                0
+                            </strong>
+                        </p>
+
+                        <p>
+                            Pending:
+                            <strong id="summaryPending">
+                                0
+                            </strong>
+                        </p>
+
+                    </div>
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <h3>Category Overview</h3>
+
+                        </div>
+
+                        <ul id="categoryOverview">
+
+                            <li>Study: 0</li>
+                            <li>Work: 0</li>
+                            <li>Personal: 0</li>
+                            <li>Health: 0</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
